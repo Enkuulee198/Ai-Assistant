@@ -21,14 +21,19 @@ export const PromptInput = ({ mode }: PromptInputProps) => {
         <Textarea
           id={`${mode}-draft`}
           className="min-h-20 max-h-48 resize-none border-0 bg-transparent px-2 py-2 text-zinc-100 shadow-none placeholder:text-zinc-500 focus-visible:ring-0"
-          placeholder={mode === "image" ? "Describe an image…" : "Write a draft…"}
+          placeholder={
+            mode === "image" ? "Describe an image…" : "Write a draft…"
+          }
           value={prompt}
           maxLength={8000}
           onChange={(event) => setPrompt(event.target.value)}
         />
         <div className="flex items-center gap-2 px-1 pt-2 text-xs text-zinc-400">
           <ModeIcon className="shrink-0 text-teal-300" size={16} />
-          <span>{mode === "image" ? "Image generation" : "Chat"} is unavailable. Drafts stay on this page.</span>
+          <span>
+            {mode === "image" ? "Image generation" : "Chat"} is unavailable.
+            Drafts stay on this page.
+          </span>
         </div>
       </div>
     </div>
