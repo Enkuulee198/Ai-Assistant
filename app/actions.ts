@@ -1,17 +1,27 @@
-"use client"
 
-import {openai} from "@ai-sdk/openai"
-import { generateImage, type UIMessage } from "ai"
+"use server";
 
-export const streamChat = async (messages: UIMessage[])=>{}
+import { openai } from "@ai-sdk/openai";
+import { generateImage, type UIMessage } from "ai";
 
-export const generateAssistantImage = async (promt: string): Promise<GenerateImage> => {
-    const result = await generateImage([
-        model: openai.image("gpt-image-2.6-flare"),
-        promt,
-        size: "1024x1024",
-        providerOptions: { openai: { outputFormat: "png"}},
-    ])
-}
+export const streamChat = async (messages: UIMessage[]) => {};
 
-return { url : `data:image/png:base64,${resumeToPipeableStream.images[0].base64}`, prompt}
+export const generateAssistantImage = async (
+  prompt: string
+): Promise<{ url: string; prompt: string }> => {
+  const result = await generateImage({
+    model: openai.image("gpt-image-2.6-flare"),
+    prompt,
+    size: "1024x1024",
+    providerOptions: {
+      openai: {
+        outputFormat: "png",
+      },
+    },
+  });
+
+  return {
+    url: `data:${result.image.mediaType};base64,${result.image.base64}`,
+    prompt,
+  };
+};
